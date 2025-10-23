@@ -9,13 +9,13 @@
 
       <h2 class="text-2xl  text-center mt-4 mb-8 font-mono">Member Register</h2>
 
-      <form @submit.prevent="handleLogin">
+      <form @submit.prevent="handleRegister">
         <div class="mb-4">
           <label for="userId" class="sr-only">User Name</label>
           <input
             type="text"
-            id="userId"
-            v-model="userId"
+            id="username"
+            v-model="form.username"
             placeholder="Username"
             class="w-full px-4 py-3 border border-gray-300 rounded-md font-mono focus:outline-none focus:ring-2 focus:ring-gray-400 focus:border-transparent text-gray-700"
             aria-label="User Name"
@@ -36,11 +36,11 @@
           <label for="password" class="sr-only">Password</label>
           <input
             type="password"
-            id="password"
-            v-model="password"
+            id="confirm_password"
+            v-model="form.confirm_password"
             placeholder="Confirm Password"
             class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gray-400 focus:border-transparent text-gray-700"
-            aria-label="Password"
+            aria-label="confirm_password"
           />
         </div>
         <button
@@ -54,6 +54,9 @@
       <div class="text-center mt-6 text-sm text-gray-500">
         <router-link to="/sign_in" class="hover:underline">You have already account , please Login</router-link>
       </div>
+
+      <p v-if="message" class="text-green-600 text-center">{{ message }}</p>
+      <p v-if="error" class="text-red-500 text-center">{{ error }}</p>
     </div>
   </div>
 </template>
@@ -61,14 +64,25 @@
 <script setup>
 import { ref } from 'vue';
 
-const userId = ref('');
-const password = ref('');
+const form = ref({
+    username: '',
+    confirm_password: ''
+});
 
-const handleLogin = () => {
-  console.log('User ID:', userId.value);
-  console.log('Password:', password.value);
-  // Add your login logic here (e.g., API call)
-  alert(`Attempting login for User ID: ${userId.value}`);
+console.log(form.value);
+
+const message = ref('');
+const error = ref('');
+
+const handleRegister = async () => {
+  try {
+    const res = await register(form.value);
+    message.value = 'Registration successful! You can now log in.';
+    error.value = '';
+  } catch (error) {
+    message.value = '';
+    error.value = 'Registration failed. Please try again.';
+  }
 };
 </script>
 

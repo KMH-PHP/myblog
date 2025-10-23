@@ -5,8 +5,8 @@ import WelcomView from './views/WelcomView.vue';
 </script>
 
 <template>
-<!-- <WelcomView /> -->
- <BlogView />
+<WelcomView />
+ <!-- <BlogView /> -->
 </template>
 
 <style scoped>

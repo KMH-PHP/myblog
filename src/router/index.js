@@ -7,6 +7,7 @@ import SigninView from '../views/SigninView.vue';
 import RegisterView from '../views/RegisterView.vue';
 import Blog from '../views/BlogView.vue';
 import Book from '../views/BookView.vue';
+import UploadView from '../views/UploadView.vue';
 
 const routes = [
 
@@ -27,6 +28,9 @@ const routes = [
 },
 {
     path: '/book', component: Book
+},
+{
+    path: '/upload', component: UploadView
 }
 ];
 

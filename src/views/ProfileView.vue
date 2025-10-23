@@ -1,6 +1,6 @@
 <template>
-    <div class="absolute top-20 left-20">
-        <div class="border-b-1 border-gray-200 p-5 w-full">
+    <div class="absolute top-20 left-20 md:w-full">
+        <div class="border-b-1 border-gray-200 p-5 md:max-w-2xl mx-auto">
             <p class="mb-3">author by Maung Thant</p>
              <h1 class="font-semibold font-mono mb-5">Test</h1>
         <h2 class="font-semibold font-mono">SubHeader Test</h2>

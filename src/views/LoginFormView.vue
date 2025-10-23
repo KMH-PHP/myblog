@@ -11,11 +11,11 @@
 
       <form @submit.prevent="handleLogin">
         <div class="mb-4">
-          <label for="userId" class="sr-only">User Name</label>
+          <label for="username" class="sr-only">User Name</label>
           <input
             type="text"
-            id="userId"
-            v-model="userId"
+            id="username"
+            v-model="username"
             placeholder="Username"
             class="w-full px-4 py-3 border border-gray-300 rounded-md font-mono focus:outline-none focus:ring-2 focus:ring-gray-400 focus:border-transparent text-gray-700"
             aria-label="User Name"
@@ -50,14 +50,14 @@
 <script setup>
 import { ref } from 'vue';
 
-const userId = ref('');
+const username = ref('');
 const password = ref('');
 
 const handleLogin = () => {
-  console.log('User ID:', userId.value);
+  console.log('User Name:', username.value);
   console.log('Password:', password.value);
   // Add your login logic here (e.g., API call)
-  alert(`Attempting login for User ID: ${userId.value}`);
+  alert(`Attempting login for User ID: ${username.value}`);
 };
 </script>
 

@@ -14,7 +14,7 @@
       </div>
       <div class="flex gap-4 font-mono justify-center items-center">
         <router-link to="/profile" class="hover:text-blue-500"
-          ><div class="p-5 border rounded-full bg-black cursor-pointer"></div
+          ><div class="p-5  rounded-full bg-blue-600 cursor-pointer"></div
         ></router-link>
 
         <div class="flex gap-2 justify-center items-center">
