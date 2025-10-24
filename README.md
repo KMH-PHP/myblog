@@ -15,8 +15,8 @@ Before you begin, ensure you have the following installed:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/yourusername/myfirstblog.git
-cd myfirstblog
+git clone https://github.com/KMH-PHP/myblog.git
+cd myblog
 ```
 
 ### 2. Install Dependencies
