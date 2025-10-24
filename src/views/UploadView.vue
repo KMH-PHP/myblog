@@ -5,38 +5,38 @@
 
       <h2 class="text-2xl  ext-center mt-4 mb-8 font-mono">Write down your feeling</h2>
 
-      <form @submit.prevent="handleLogin" >
+      <form @submit.prevent="handleUpload" >
         <div class="mb-4">
           <label for="userId" class="font-semibold sr-only">Header</label>
           <input
             type="text"
-            id="userId"
-            v-model="userId"
-            placeholder="Enter Header"
+            id="header"
+            v-model="form.title"
+            placeholder="Enter title"
             class="w-full px-4 py-3 border border-gray-300 rounded-md font-mono focus:outline-none focus:ring-2 focus:ring-gray-400 focus:border-transparent text-gray-700"
-            aria-label="User Name"
+            aria-label="Header"
           />
         </div>
         <div class="mb-4">
           <label for="userId" class="font-semibold sr-only">Sub header</label>
           <input
             type="text"
-            id="userId"
-            v-model="userId"
+            id="sub_header"
+            v-model="form.sub_title"
             placeholder="Enter sub header"
             class="w-full px-4 py-3 border border-gray-300 rounded-md font-mono focus:outline-none focus:ring-2 focus:ring-gray-400 focus:border-transparent text-gray-700"
-            aria-label="User Name"
+            aria-label="Sub header"
           />
         </div>
         <div class="mb-4">
           <label for="userId" class="font-semibold sr-only"></label>
           <textarea
             type="textarea"
-            id="userId"
-            v-model="userId"
+            id="content"
+            v-model="form.content"
             placeholder="Enter description"
             class="w-full px-4 py-3 border border-gray-300 rounded-md font-mono focus:outline-none focus:ring-2 focus:ring-gray-400 focus:border-transparent text-gray-700"
-            aria-label="User Name"
+            aria-label="Content"
           />
         </div>
         
@@ -56,7 +56,8 @@
         </div>
        
       </form>
-
+  <p v-if="message" class="text-green-600 text-center">{{ message }}</p>
+      <p v-if="error" class="text-red-500 text-center">{{ error }}</p>
      
     </div>
   </div>
@@ -64,15 +65,62 @@
 
 <script setup>
 import { ref } from 'vue';
+import { createPost } from '../api/posts';
+import { jwtDecode } from 'jwt-decode';
 
-const userId = ref('');
-const password = ref('');
+let owner_id;
+let username;
 
-const handleLogin = () => {
-  console.log('User ID:', userId.value);
-  console.log('Password:', password.value);
-  // Add your login logic here (e.g., API call)
-  alert(`Attempting login for User ID: ${userId.value}`);
+const user = localStorage.getItem('token');
+if(user){
+  const decoded = jwtDecode(user);
+owner_id = decoded.id;
+username = decoded.sub;
+}
+
+
+const form = ref({
+    title: "",
+    sub_title: "",
+    content: ""
+})
+
+const message = ref('');    
+const error = ref('');
+
+
+const handleUpload = async () => {
+     // Reset messages
+  message.value = '';
+  error.value = '';
+  
+  // Validation
+  if (!form.value.title || !form.value.sub_title || !form.value.content) {
+    error.value = 'Please enter all fields.';
+    return;
+  }
+  
+  try {
+    // const payload = {
+    //     ...form.value,
+    //     user_id: userId,
+    // }
+
+    const res = await createPost(form.value, owner_id);
+        
+    // Show success message
+    message.value = 'Upload successful! Redirecting..';
+    
+     // Reset form
+    form.value = {
+      header: '',
+      sub_header: '',
+      content: ''
+    };
+    
+  } catch (err) {
+    error.value =  'Upload failed. ';
+  }
 };
 </script>
 

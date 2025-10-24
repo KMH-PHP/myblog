@@ -8,6 +8,8 @@ import RegisterView from '../views/RegisterView.vue';
 import Blog from '../views/BlogView.vue';
 import Book from '../views/BookView.vue';
 import UploadView from '../views/UploadView.vue';
+import BookDetail from '../views/BookDetail.vue';
+import EditView from '../views/EditView.vue';
 
 const routes = [
 
@@ -27,10 +29,16 @@ const routes = [
     path: '/profile', component: profile
 },
 {
-    path: '/book', component: Book
+    path: '/home', component: Book
 },
 {
     path: '/upload', component: UploadView
+},
+{
+    path: '/book/:title', component: BookDetail
+},
+{
+    path: '/edit/:id', component: EditView
 }
 ];
 

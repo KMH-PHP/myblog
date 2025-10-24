@@ -15,7 +15,7 @@
           <input
             type="text"
             id="username"
-            v-model="username"
+            v-model="form.username"
             placeholder="Username"
             class="w-full px-4 py-3 border border-gray-300 rounded-md font-mono focus:outline-none focus:ring-2 focus:ring-gray-400 focus:border-transparent text-gray-700"
             aria-label="User Name"
@@ -26,7 +26,7 @@
           <input
             type="password"
             id="password"
-            v-model="password"
+            v-model="form.password"
             placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;"
             class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gray-400 focus:border-transparent text-gray-700"
             aria-label="Password"
@@ -44,20 +44,57 @@
         <router-link to="/register" class="hover:underline">You don't have account , please register</router-link>
       </div>
     </div>
+
+    <p v-if="message" class="text-green-600 text-center">{{ message }}</p>
+      <p v-if="error" class="text-red-500 text-center">{{ error }}</p>
+
   </div>
 </template>
 
 <script setup>
 import { ref } from 'vue';
+import { useRouter } from 'vue-router';
+import { login } from '../api/auth';
 
-const username = ref('');
-const password = ref('');
+const router = useRouter();
+const form = ref({
+    username: "",
+    password: ""
+})
 
-const handleLogin = () => {
-  console.log('User Name:', username.value);
-  console.log('Password:', password.value);
-  // Add your login logic here (e.g., API call)
-  alert(`Attempting login for User ID: ${username.value}`);
+const message = ref('');
+const error = ref('');
+
+const handleLogin = async () => {
+  // Reset messages
+  message.value = '';
+  error.value = '';
+  
+  // Validation
+  if (!form.value.username || !form.value.password) {
+    error.value = 'Please enter both username and password.';
+    return;
+  }
+  
+  try {
+    const res = await login(form.value);
+    
+    // Store token in localStorage
+    localStorage.setItem('token', res.data.access_token);
+      window.dispatchEvent(new Event('auth-changed')) // notify app
+
+    // Show success message
+    message.value = 'Login successful! Redirecting...';
+    
+    // Redirect to home page after a short delay
+    setTimeout(() => {
+      router.push('/home');
+      // window.location.reload();
+    }, 1000);
+    
+  } catch (err) {
+    error.value = err.response?.data?.detail || 'Login failed. Please check your credentials and try again.';
+  }
 };
 </script>
 

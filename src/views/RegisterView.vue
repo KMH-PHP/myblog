@@ -26,7 +26,7 @@
           <input
             type="password"
             id="password"
-            v-model="password"
+            v-model="form.password"
             placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;"
             class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gray-400 focus:border-transparent text-gray-700"
             aria-label="Password"
@@ -63,9 +63,11 @@
 
 <script setup>
 import { ref } from 'vue';
+import { register } from '../api/auth';
 
 const form = ref({
     username: '',
+    password: '',
     confirm_password: ''
 });
 
@@ -75,15 +77,40 @@ const message = ref('');
 const error = ref('');
 
 const handleRegister = async () => {
+  // Reset messages
+  message.value = '';
+  error.value = '';
+  
+  // Validation
+  if (!form.value.username || !form.value.password || !form.value.confirm_password) {
+    error.value = 'Please fill in all fields.';
+    return;
+  }
+  
+  if (form.value.password !== form.value.confirm_password) {
+    error.value = 'Passwords do not match.';
+    return;
+  }
+  
+  if (form.value.password.length < 6) {
+    error.value = 'Password must be at least 6 characters long.';
+    return;
+  }
+  
   try {
     const res = await register(form.value);
     message.value = 'Registration successful! You can now log in.';
-    error.value = '';
-  } catch (error) {
-    message.value = '';
-    error.value = 'Registration failed. Please try again.';
+    // Reset form
+    form.value = {
+      username: '',
+      password: '',
+      confirm_password: ''
+    };
+  } catch (err) {
+    error.value = err.response?.data?.message || 'Registration failed. Please try again.';
   }
 };
+
 </script>
 
 <style scoped>
