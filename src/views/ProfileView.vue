@@ -1,9 +1,9 @@
 <template>
   <div class="absolute top-20 left-20 md:w-full">
     <div
-      v-for="blog in blogs"
+      v-for="blog in blogs.reverse()"
       :key="blog.id"
-      class="border-b-1 border-gray-200 p-5 md:max-w-2xl mx-auto my-5"
+      class="border-b-1 border-gray-200 p-5 md:max-w-7xl mx-auto my-5"
     >
     <div class="flex justify-between items-center">
          <p class="mb-3 text-blue-500">author by {{ username }}</p>
@@ -51,6 +51,9 @@ import { deletePost, getPostById } from "../api/posts";
 import { jwtDecode } from "jwt-decode";
 import router from "../router";
 
+import { toast } from 'vue3-toastify';
+import 'vue3-toastify/dist/index.css';
+
 
 const user = localStorage.getItem("token");
 const blogs = ref([]); // to store API data
@@ -63,7 +66,6 @@ if (user) {
   username.value = decoded.sub;
 }
 
-console.log(userId, "here is user id");
 
 
 onMounted(async () => {
@@ -78,11 +80,14 @@ onMounted(async () => {
 
 const handleDelete = async (blogId) => {
   try {
-    await deletePost(blogId);
-    blogs.value = blogs.value.filter((blog) => blog.id !== blogId);
-    console.log("Blog deleted successfully");
+    const res = await deletePost(blogId);
+     if (res.status === 200 || res.status === 204) {
+      blogs.value = blogs.value.filter((blog) => blog.id !== blogId);
+      blogs.value = [...blogs.value]; 
+      toast.success("Blog deleted successfully!");
+    }
   } catch (err) {
-    console.error("Failed to delete blog:", err);
+    toast.error("Failed to delete blog:", err);
   }
 };
 </script>

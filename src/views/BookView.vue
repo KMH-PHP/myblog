@@ -1,21 +1,17 @@
 <template>
   <div class="absolute top-20 left-20 md:w-full">
     <div
-        v-for="user in users"
+        v-for="user in users.reverse()"
         :key="user.id"
     >
      <div
-      v-for="blog in user.blogs"
+      v-for="blog in [...user.blogs].reverse()"
       :key="blog.id"
-      class="border-b-1 border-gray-200 p-5 md:max-w-2xl mx-auto my-5"
+      class="border-b-1 border-gray-200 p-5 md:max-w-7xl mx-auto my-5"
     >
     <div class="flex justify-between items-center">
          <p class="mb-3 text-blue-500">author by {{ user.name }}</p>
-         <!-- <font-awesome-icon
-          :icon="['fas', 'trash']"
-          class="cursor-pointer hover:underline hover:text-red-900 text-red-500"
-          @click="deletePost(blog.id)"
-        /> -->
+        
     </div>
      
       <h1 class="font-semibold font-mono mb-5">{{ blog.title }}</h1>

@@ -10,7 +10,9 @@
           class="cursor-pointer"
           @click="toggleSideBar"
         />
-        <h1 class="logo text-2xl font-bold font-mono">My Blog</h1>
+        <router-link to="/home"><h1 class="logo text-2xl font-bold font-mono">My Blog</h1></router-link>
+
+        
       </div>
       <div class="flex gap-4 font-mono justify-center items-center">
         <router-link to="/profile" class="hover:text-blue-500"

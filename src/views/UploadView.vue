@@ -56,8 +56,7 @@
         </div>
        
       </form>
-  <p v-if="message" class="text-green-600 text-center">{{ message }}</p>
-      <p v-if="error" class="text-red-500 text-center">{{ error }}</p>
+  
      
     </div>
   </div>
@@ -67,6 +66,9 @@
 import { ref } from 'vue';
 import { createPost } from '../api/posts';
 import { jwtDecode } from 'jwt-decode';
+
+import { toast } from 'vue3-toastify';
+import 'vue3-toastify/dist/index.css';
 
 let owner_id;
 let username;
@@ -96,7 +98,7 @@ const handleUpload = async () => {
   
   // Validation
   if (!form.value.title || !form.value.sub_title || !form.value.content) {
-    error.value = 'Please enter all fields.';
+    error.value = toast('Please enter all fields.');
     return;
   }
   
@@ -109,7 +111,7 @@ const handleUpload = async () => {
     const res = await createPost(form.value, owner_id);
         
     // Show success message
-    message.value = 'Upload successful! Redirecting..';
+    message.value = toast('Upload successful! Redirecting..');
     
      // Reset form
     form.value = {
@@ -119,7 +121,7 @@ const handleUpload = async () => {
     };
     
   } catch (err) {
-    error.value =  'Upload failed. ';
+    error.value =  toast('Upload failed. ');
   }
 };
 </script>

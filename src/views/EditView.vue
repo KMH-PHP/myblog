@@ -55,8 +55,7 @@
           </button>
         </div>
       </form>
-      <p v-if="message" class="text-green-600 text-center">{{ message }}</p>
-      <p v-if="error" class="text-red-500 text-center">{{ error }}</p>
+     
     </div>
   </div>
 </template>
@@ -65,6 +64,9 @@
 import { ref } from "vue";
 import { editDetail } from "../api/posts";
 import { useRoute } from "vue-router";
+
+import { toast } from 'vue3-toastify';
+import 'vue3-toastify/dist/index.css';
 
 const route = useRoute();
 const edit_blog_id = route.params.id;
@@ -87,7 +89,7 @@ const handleEdit = async () => {
 
   // Validation
   if (!form.value.title || !form.value.sub_title || !form.value.content) {
-    error.value = "Please enter all fields.";
+    error.value = toast("Please enter all fields.");
     return;
   }
 
@@ -97,7 +99,7 @@ const handleEdit = async () => {
     const res = await editDetail(edit_blog_id, form.value);
 
     // Show success message
-    message.value = "Edit successful! Redirecting..";
+    message.value = toast("Edit successful! Redirecting..");
 
     // Reset form
     form.value = {
@@ -106,7 +108,7 @@ const handleEdit = async () => {
   content: "",
     };
   } catch (err) {
-    error.value = "Upload failed. ";
+    error.value = toast("Upload failed. ");
   }
 };
 </script>

@@ -55,8 +55,7 @@
         <router-link to="/sign_in" class="hover:underline">You have already account , please Login</router-link>
       </div>
 
-      <p v-if="message" class="text-green-600 text-center">{{ message }}</p>
-      <p v-if="error" class="text-red-500 text-center">{{ error }}</p>
+    
     </div>
   </div>
 </template>
@@ -64,6 +63,9 @@
 <script setup>
 import { ref } from 'vue';
 import { register } from '../api/auth';
+
+import { toast } from 'vue3-toastify';
+import 'vue3-toastify/dist/index.css';
 
 const form = ref({
     username: '',
@@ -83,23 +85,23 @@ const handleRegister = async () => {
   
   // Validation
   if (!form.value.username || !form.value.password || !form.value.confirm_password) {
-    error.value = 'Please fill in all fields.';
+    error.value = toast('Please fill in all fields.');
     return;
   }
   
   if (form.value.password !== form.value.confirm_password) {
-    error.value = 'Passwords do not match.';
+    error.value = toast('Passwords do not match.');
     return;
   }
   
   if (form.value.password.length < 6) {
-    error.value = 'Password must be at least 6 characters long.';
+    error.value = toast('Password must be at least 6 characters long.');
     return;
   }
   
   try {
     const res = await register(form.value);
-    message.value = 'Registration successful! You can now log in.';
+    message.value = toast('Registration successful! You can now log in.');
     // Reset form
     form.value = {
       username: '',
@@ -107,7 +109,7 @@ const handleRegister = async () => {
       confirm_password: ''
     };
   } catch (err) {
-    error.value = err.response?.data?.message || 'Registration failed. Please try again.';
+    error.value = toast( 'Registration failed. Please try again.');
   }
 };
 

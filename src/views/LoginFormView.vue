@@ -45,8 +45,6 @@
       </div>
     </div>
 
-    <p v-if="message" class="text-green-600 text-center">{{ message }}</p>
-      <p v-if="error" class="text-red-500 text-center">{{ error }}</p>
 
   </div>
 </template>
@@ -55,6 +53,9 @@
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { login } from '../api/auth';
+
+import { toast } from 'vue3-toastify';
+import 'vue3-toastify/dist/index.css';
 
 const router = useRouter();
 const form = ref({
@@ -72,7 +73,9 @@ const handleLogin = async () => {
   
   // Validation
   if (!form.value.username || !form.value.password) {
-    error.value = 'Please enter both username and password.';
+    error.value = toast('Please enter both username and password.', {
+        autoClose: 1000,
+      });
     return;
   }
   
@@ -84,7 +87,7 @@ const handleLogin = async () => {
       window.dispatchEvent(new Event('auth-changed')) // notify app
 
     // Show success message
-    message.value = 'Login successful! Redirecting...';
+    message.value = toast('Login successful! Redirecting...');
     
     // Redirect to home page after a short delay
     setTimeout(() => {
@@ -93,7 +96,7 @@ const handleLogin = async () => {
     }, 1000);
     
   } catch (err) {
-    error.value = err.response?.data?.detail || 'Login failed. Please check your credentials and try again.';
+    error.value = toast('Login failed. Please check your credentials and try again.');
   }
 };
 </script>

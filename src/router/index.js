@@ -1,11 +1,9 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import Home from '../views/HomeView.vue';
 import profile from '../views/ProfileView.vue';
-import Welcome from '../views/WelcomView.vue';
 import DocsView from '../views/DocsView.vue';
 import SigninView from '../views/SigninView.vue';
 import RegisterView from '../views/RegisterView.vue';
-import Blog from '../views/BlogView.vue';
 import Book from '../views/BookView.vue';
 import UploadView from '../views/UploadView.vue';
 import BookDetail from '../views/BookDetail.vue';
